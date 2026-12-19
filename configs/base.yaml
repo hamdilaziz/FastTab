@@ -1,0 +1,52 @@
+# Shared defaults: the architecture and training recipe of the paper.
+# Dataset configs inherit from this file with `_base_: base.yaml`.
+
+model:
+  # Encoder: 6 conv blocks + 4 depthwise-separable blocks, output d_model x H/16 x W/8
+  encoder_channels: [32, 64, 128, 256, 512, 512]
+  encoder_dsc_channels: [512, 512, 512, 1024]
+  encoder_dropout: 0.5
+  # Tiny Recursive Module
+  d_latent: 1024
+  recursion_steps: 6
+  # Lines head: axial 1D transformers
+  d_axis: 256
+  axis_layers: 2
+  axis_heads: 4
+  axis_ff: 512
+  axis_dropout: 0.1
+  line_margins: false        # paper parametrisation (y_0 = 0, y_R = 1)
+  # Spanning head
+  span_hidden: 512
+  span_dropout: 0.1
+  span_context_layers: 0     # extension (see README), 0 = paper
+
+loss:
+  w_count: 1.0
+  w_header: 1.0
+  w_lines: 100.0
+  w_span: 2.0
+  w_merge: 10.0
+  w_textcut: 0.05
+  textcut_tau: 0.002
+  textcut_margin: 0.0
+
+train:
+  lr: 1.0e-5
+  weight_decay: 1.0e-5
+  warmup_steps: 1000
+  min_lr_ratio: 0.01
+  max_grad_norm: 1.0
+  amp: bf16
+  teacher_forcing_start: 1.0
+  teacher_forcing_end: 0.2     # "annealed to 20%"
+  teacher_forcing_steps: 20000
+  line_noise_std: 0.1
+  log_every: 50
+  eval_every: 2000
+  save_every: 1000
+  eval_batch_size: 11
+
+data:
+  num_workers: 8
+  max_valid_samples: 2000      # validation subset used during training (full split with `fasttab evaluate`)

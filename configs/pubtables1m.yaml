@@ -1,0 +1,14 @@
+_base_: base.yaml
+name: fasttab-pubtables1m
+data:
+  root: data/pubtables1m
+  scale: 1.5
+model: {max_rows: 85, max_cols: 52, max_rowspan: 55, max_colspan: 40}
+loss:
+  w_lines: 500.0
+train:
+  output_dir: runs/pubtables1m
+  batch_size: 10
+  epochs: 10
+  metrics: [GriTS_Top]
+  monitor: GriTS_Top

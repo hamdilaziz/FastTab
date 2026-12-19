@@ -1,0 +1,14 @@
+_base_: base.yaml
+name: fasttab-scitsr
+data:
+  root: data/scitsr
+  scale: 1.0                   # original resolution
+model: {max_rows: 60, max_cols: 66, max_rowspan: 17, max_colspan: 17}
+loss:
+  w_lines: 500.0
+train:
+  output_dir: runs/scitsr
+  batch_size: 8
+  epochs: 60
+  metrics: [GriTS_Top, S-TEDS]
+  monitor: GriTS_Top

@@ -1,0 +1,12 @@
+_base_: base.yaml
+name: fasttab-fintabnet
+data:
+  root: data/fintabnet
+  scale: 1.0
+model: {max_rows: 85, max_cols: 30, max_rowspan: 10, max_colspan: 25}
+train:
+  output_dir: runs/fintabnet
+  batch_size: 10
+  epochs: 30
+  metrics: [S-TEDS]
+  monitor: S-TEDS

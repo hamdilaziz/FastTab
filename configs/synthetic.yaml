@@ -1,0 +1,37 @@
+# A tiny model on generated tables: trains on a laptop CPU in a few minutes.
+#   fasttab synth --out data/synthetic && fasttab train -c configs/synthetic.yaml
+_base_: base.yaml
+name: fasttab-synthetic
+data:
+  root: data/synthetic
+  num_workers: 0
+  max_valid_samples: null
+model:
+  max_rows: 12
+  max_cols: 8
+  max_rowspan: 12
+  max_colspan: 8
+  encoder_channels: [8, 16, 32, 32, 64, 64]
+  encoder_dsc_channels: [64, 64, 64, 128]
+  encoder_dropout: 0.1
+  d_latent: 128
+  d_axis: 64
+  axis_ff: 128
+  count_hidden: 128
+  span_hidden: 128
+train:
+  output_dir: runs/synthetic
+  device: auto
+  amp: none
+  batch_size: 8
+  eval_batch_size: 16
+  epochs: 40
+  lr: 1.0e-3
+  warmup_steps: 100
+  teacher_forcing_steps: 1000
+  line_noise_std: 0.01
+  log_every: 20
+  eval_every: 500
+  save_every: 500
+  metrics: [S-TEDS, GriTS_Top]
+  monitor: S-TEDS
