@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fasttab"
+version = "1.0.0"
+description = "FastTab: fast, non-autoregressive table structure recognition with a tiny recursive model."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+    "lxml>=4.9",
+    "apted>=1.0.3",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb>=0.16"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+fasttab = "fasttab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fasttab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E731"]

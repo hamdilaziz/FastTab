@@ -1,0 +1,12 @@
+_base_: base.yaml
+name: fasttab-pubtabnet
+data:
+  root: data/pubtabnet
+  scale: 1.5
+model: {max_rows: 50, max_cols: 30, max_rowspan: 10, max_colspan: 10}
+train:
+  output_dir: runs/pubtabnet
+  batch_size: 16
+  epochs: 30
+  metrics: [S-TEDS]
+  monitor: S-TEDS
